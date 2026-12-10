@@ -1,0 +1,167 @@
+{
+  "denominator_W1_median_s": 8782.460505,
+  "rows": {
+    "1": {
+      "n": 1,
+      "min": 8782.460505,
+      "median": 8782.460505,
+      "spread": 0.0,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "legacy": 9427.4,
+      "legacy_dev_pct": -6.841117328213511
+    },
+    "2": {
+      "n": 1,
+      "min": 4479.27061,
+      "median": 4479.27061,
+      "spread": 0.0,
+      "speedup": 1.9606898688802372,
+      "efficiency": 0.9803449344401186,
+      "legacy": 4493.9,
+      "legacy_dev_pct": -0.3255388415407566
+    },
+    "4": {
+      "n": 2,
+      "min": 2261.815084,
+      "median": 2265.2152834999997,
+      "spread": 6.800399000000198,
+      "speedup": 3.8770974966362397,
+      "efficiency": 0.9692743741590599,
+      "legacy": 2227.4,
+      "legacy_dev_pct": 1.69773204184249
+    },
+    "6": {
+      "n": 2,
+      "min": 1505.670219,
+      "median": 1507.9458555,
+      "spread": 4.55127299999981,
+      "speedup": 5.824121915894612,
+      "efficiency": 0.9706869859824353,
+      "legacy": 2603.6,
+      "legacy_dev_pct": -42.08227625211246
+    },
+    "8": {
+      "n": 2,
+      "min": 1519.815789,
+      "median": 1530.2860605,
+      "spread": 20.940542999999934,
+      "speedup": 5.739097239198827,
+      "efficiency": 0.7173871548998534,
+      "legacy": 2286.8,
+      "legacy_dev_pct": -33.081771011894354
+    }
+  },
+  "runs": [
+    {
+      "tag": "R1_W1",
+      "round": 1,
+      "W": 1,
+      "wall_s": 8782.460505,
+      "kept": 25351,
+      "pre_load1": "0.49",
+      "wait_s": 180.192748,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "22:00:59",
+      "clock_end": "00:27:22"
+    },
+    {
+      "tag": "R1_W2",
+      "round": 1,
+      "W": 2,
+      "wall_s": 4479.27061,
+      "kept": 25351,
+      "pre_load1": "0.47",
+      "wait_s": 90.091195,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "00:28:52",
+      "clock_end": "01:43:41"
+    },
+    {
+      "tag": "R1_W4",
+      "round": 1,
+      "W": 4,
+      "wall_s": 2261.815084,
+      "kept": 25351,
+      "pre_load1": "0.44",
+      "wait_s": 90.081674,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "01:45:15",
+      "clock_end": "02:23:10"
+    },
+    {
+      "tag": "R1_W6",
+      "round": 1,
+      "W": 6,
+      "wall_s": 1505.670219,
+      "kept": 25351,
+      "pre_load1": "0.44",
+      "wait_s": 150.12866,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "02:25:44",
+      "clock_end": "02:51:05"
+    },
+    {
+      "tag": "R1_W8",
+      "round": 1,
+      "W": 8,
+      "wall_s": 1540.756332,
+      "kept": 25351,
+      "pre_load1": "0.45",
+      "wait_s": 170.11953,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "02:53:59",
+      "clock_end": "03:19:58"
+    },
+    {
+      "tag": "R2_W4",
+      "round": 2,
+      "W": 4,
+      "wall_s": 2268.615483,
+      "kept": 25351,
+      "pre_load1": "0.44",
+      "wait_s": 180.167693,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "04:19:06",
+      "clock_end": "04:57:07"
+    },
+    {
+      "tag": "R2_W6",
+      "round": 2,
+      "W": 6,
+      "wall_s": 1510.221492,
+      "kept": 25351,
+      "pre_load1": "0.45",
+      "wait_s": 150.144415,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "03:50:37",
+      "clock_end": "04:16:01"
+    },
+    {
+      "tag": "R2_W8",
+      "round": 2,
+      "W": 8,
+      "wall_s": 1519.815789,
+      "kept": 25351,
+      "pre_load1": "0.47",
+      "wait_s": 140.126137,
+      "bit_identical": 1,
+      "count_ok": 1,
+      "clock_start": "03:22:24",
+      "clock_end": "03:48:01"
+    }
+  ],
+  "verdicts": {
+    "D1": "W6 not slower than W8 -> systematic",
+    "D2": "same sign -> order-independent (systematic)",
+    "D3": "DENOMINATOR FAILED (>3%) - table values pending author adjudication",
+    "D4_void_runs": 0
+  }
+}

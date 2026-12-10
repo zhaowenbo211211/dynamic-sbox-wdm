@@ -1,0 +1,109 @@
+# E4 results_e45.md — S-Box 池消耗演示（WDM 多信道）
+
+> 门禁：每信道 distinct == generated（零重复），且主测试 8 信道并集、全行级 2 信道并集均无碰撞。本文件含运行信息（耗时/速率），该部分不参与结果哈希；连续两次运行结果哈希与 distinct 计数必须一致。
+
+> 门禁结果: **PASS（零重复）**
+
+## 环境版本 Environment
+
+- python: `3.12.11`
+- numpy: `2.2.3`
+- platform: `Linux-6.12.41-amd64-desktop-rolling-x86_64-with-glibc2.38`
+
+## 参数 Parameters
+
+```json
+{
+  "channels": 8,
+  "itu_base_thz": 193.1,
+  "itu_step_thz": 0.05,
+  "key_hex": "2b7e151628aed2a6abf7158809cf4f3c",
+  "global_seed": 20260914,
+  "p_main": 16,
+  "p_control": 8,
+  "r_min": 0.05,
+  "r_max": 0.95,
+  "delta_max": 10,
+  "corr_pairs": 5000,
+  "npcr_flips": 3,
+  "images": [
+    "lena",
+    "baboon",
+    "peppers",
+    "airplane",
+    "sailboat",
+    "splash",
+    "house",
+    "couple"
+  ],
+  "q_main": 65521,
+  "e4": {
+    "frames_T": 1000,
+    "fallback_T": 500,
+    "time_budget_s": 5400,
+    "sample_rows": [
+      0,
+      85,
+      170
+    ],
+    "rate_probe_n": 30,
+    "rowlevel_channels": [
+      0,
+      7
+    ],
+    "rowlevel_frames": 100,
+    "rows_per_frame": 256,
+    "max_workers": 8,
+    "chosen_T": 1000
+  }
+}
+```
+
+## 运行信息（不参与结果哈希）
+
+- 实测生成速率（p=16 流，探测 30 个）: **6.5 S-Box/s**
+- T 决策：主测试预计 3699s ≤ 预算 5400s → T = 1000
+- 耗时：主测试 769.7s，全行级 4031.3s，总计 4805.6s（并行 workers=8）
+- 总生成数（主测试+全行级）: 75200
+
+## 主测试：帧首 + 抽样行（每帧行 [0, 85, 170]，T=1000 帧 × 8 信道，p=16）
+
+| ch | generated | distinct | repeats | tries min/median/mean/max | δ_S max | Δ_S min | candidates min/med/mean/max | registry SHA256 |
+|---|---|---|---|---|---|---|
+| 0 | 3000 | 3000 | 0 | 1/101.0/145.12/1094 | 10 | 3 | 1/1.0/1.34/6 | `51ddc42954ea9a43…` |
+| 1 | 3000 | 3000 | 0 | 1/102.0/142.93/948 | 10 | 3 | 1/1.0/1.32/5 | `2619fc2dec404536…` |
+| 2 | 3000 | 3000 | 0 | 1/100.0/144.92/1015 | 10 | 3 | 1/1.0/1.33/6 | `645efe13839d3d00…` |
+| 3 | 3000 | 3000 | 0 | 1/99.0/143.03/1169 | 10 | 3 | 1/1.0/1.32/6 | `cf6f6e5d43c3184c…` |
+| 4 | 3000 | 3000 | 0 | 1/95.0/141.02/1378 | 10 | 3 | 1/1.0/1.32/7 | `a58794c48021e07f…` |
+| 5 | 3000 | 3000 | 0 | 1/96.0/140.69/1103 | 10 | 3 | 1/1.0/1.32/6 | `0a513fc99f90852f…` |
+| 6 | 3000 | 3000 | 0 | 1/96.0/139.34/1212 | 10 | 3 | 1/1.0/1.31/7 | `358b7b9be541c31e…` |
+| 7 | 3000 | 3000 | 0 | 1/100.0/140.51/1178 | 10 | 3 | 1/1.0/1.32/6 | `f1855b2341da60c0…` |
+
+- 8 信道并集 distinct / 总生成: **24000 / 24000**（100% 无重复（含跨信道））
+
+## 全行级抽样（信道 [0, 7] × 100 帧 × 256 行）
+
+| ch | generated | distinct | repeats | tries min/median/mean/max | δ_S max | Δ_S min | candidates min/med/mean/max | registry SHA256 |
+|---|---|---|---|---|---|---|
+| 0 | 25600 | 25600 | 0 | 1/99.0/142.01/1349 | 10 | 3 | 1/1.0/1.32/7 | `cc5279e1d4ae7cb3…` |
+| 7 | 25600 | 25600 | 0 | 1/98.0/140.71/1292 | 10 | 3 | 1/1.0/1.32/7 | `e6dc583e9cd21126…` |
+
+- 2 信道并集 distinct / 总生成: **51200 / 51200**（100% 无重复（含跨信道））
+- 单信道 25,600 个连续生成 S-Box 零重复 ⇒ 直接支撑“S-Box 池规模 25,000+”的批量供给能力口径。
+
+## 筛选尝试次数分布（全部生成样本）
+
+- 样本数: 75200
+- min / median / mean / max = **1 / 98.0 / 141.62 / 1378**
+- δ_S 最大值观测: 10（筛选阈值 delta_max=10）
+- Δ_S 最小值观测: 3（合取筛选 Delta_S>2 生效证据；）
+- 每交付 S-Box 消耗候选数 min/median/mean/max: 1/1.0/1.32/7（ 裁决 (b)：触顶即重抽候选）
+
+## 图数据 CSV（：帧序号 vs 累计 distinct 数）
+
+- `data/e4_pool_consumption.csv` — 8 信道 × 1000 帧（帧首+抽样行流），SHA256 `751b961a9857623aab191ce6a8b3fa1e3ed84af3a2599e0f2dc4f2cbb2a54b08`
+- `data/e4_rowlevel_consumption.csv` — 2 信道 × 100 帧（全 256 行流），SHA256 `6a2d30ab182084f0dfbaa64341cfa9e0f8af5eedfa40a6589398d0b8eebbe0e5`
+
+## 结果哈希
+
+- results hash (params+results, SHA256): `89a53dffc53cb80a55449a39c244dbc42314b5fdee73aeb4b933b179f09268f4`

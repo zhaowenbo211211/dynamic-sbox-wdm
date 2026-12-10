@@ -1,0 +1,915 @@
+{
+  "env": {
+    "PIL": "10.3.0",
+    "numpy": "2.2.3",
+    "platform": "Linux-6.12.41-amd64-desktop-rolling-x86_64-with-glibc2.38",
+    "python": "3.12.11"
+  },
+  "experiment": "E2 cross-channel cryptographic isolation",
+  "p16": {
+    "chi2_correct_decrypt_per_channel": {
+      "0": 40674.28125,
+      "1": 56439.226562,
+      "2": 31230.835938,
+      "3": 172500.226562,
+      "4": 48466.0,
+      "5": 89191.632812,
+      "6": 83448.882812,
+      "7": 78704.414062
+    },
+    "diag_agreement_pct": {
+      "0": 100.0,
+      "1": 100.0,
+      "2": 100.0,
+      "3": 100.0,
+      "4": 100.0,
+      "5": 100.0,
+      "6": 100.0,
+      "7": 100.0
+    },
+    "matrix_agreement_pct": [
+      [
+        100.0,
+        0.39978,
+        0.387573,
+        0.396729,
+        0.370789,
+        0.392151,
+        0.418091,
+        0.369263
+      ],
+      [
+        0.401306,
+        100.0,
+        0.405884,
+        0.424194,
+        0.352478,
+        0.396729,
+        0.393677,
+        0.372314
+      ],
+      [
+        0.405884,
+        0.38147,
+        100.0,
+        0.369263,
+        0.40741,
+        0.421143,
+        0.370789,
+        0.370789
+      ],
+      [
+        0.382996,
+        0.379944,
+        0.370789,
+        100.0,
+        0.39978,
+        0.415039,
+        0.360107,
+        0.393677
+      ],
+      [
+        0.360107,
+        0.382996,
+        0.366211,
+        0.364685,
+        100.0,
+        0.410461,
+        0.379944,
+        0.427246
+      ],
+      [
+        0.35553,
+        0.350952,
+        0.395203,
+        0.396729,
+        0.360107,
+        100.0,
+        0.408936,
+        0.405884
+      ],
+      [
+        0.427246,
+        0.387573,
+        0.39978,
+        0.444031,
+        0.370789,
+        0.372314,
+        100.0,
+        0.364685
+      ],
+      [
+        0.370789,
+        0.408936,
+        0.410461,
+        0.349426,
+        0.386047,
+        0.386047,
+        0.405884,
+        100.0
+      ]
+    ],
+    "offdiag_pairs": [
+      {
+        "agreement_pct": 0.39978,
+        "chi2": 241.703125,
+        "cipher_channel": 0,
+        "corr_d": 0.006956,
+        "corr_h": -0.010315,
+        "corr_v": 0.026274,
+        "entropy": 7.997345,
+        "image": "lena",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.387573,
+        "chi2": 245.96875,
+        "cipher_channel": 0,
+        "corr_d": -0.006091,
+        "corr_h": 0.00556,
+        "corr_v": -0.003211,
+        "entropy": 7.997295,
+        "image": "lena",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.396729,
+        "chi2": 263.65625,
+        "cipher_channel": 0,
+        "corr_d": 0.002953,
+        "corr_h": -0.019469,
+        "corr_v": -0.014305,
+        "entropy": 7.997097,
+        "image": "lena",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.370789,
+        "chi2": 245.75,
+        "cipher_channel": 0,
+        "corr_d": 0.012078,
+        "corr_h": 0.012108,
+        "corr_v": -0.028419,
+        "entropy": 7.9973,
+        "image": "lena",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.392151,
+        "chi2": 232.664062,
+        "cipher_channel": 0,
+        "corr_d": 0.016519,
+        "corr_h": 0.035564,
+        "corr_v": -0.009858,
+        "entropy": 7.99744,
+        "image": "lena",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.418091,
+        "chi2": 212.773438,
+        "cipher_channel": 0,
+        "corr_d": 0.00721,
+        "corr_h": -0.011997,
+        "corr_v": -0.031133,
+        "entropy": 7.997664,
+        "image": "lena",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.369263,
+        "chi2": 244.601562,
+        "cipher_channel": 0,
+        "corr_d": -0.006093,
+        "corr_h": -0.018182,
+        "corr_v": -0.008446,
+        "entropy": 7.997309,
+        "image": "lena",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.401306,
+        "chi2": 263.664062,
+        "cipher_channel": 1,
+        "corr_d": -0.008479,
+        "corr_h": -0.007163,
+        "corr_v": -0.003351,
+        "entropy": 7.997112,
+        "image": "baboon",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.405884,
+        "chi2": 266.914062,
+        "cipher_channel": 1,
+        "corr_d": 0.01336,
+        "corr_h": -0.018078,
+        "corr_v": 0.003343,
+        "entropy": 7.997062,
+        "image": "baboon",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.424194,
+        "chi2": 235.914062,
+        "cipher_channel": 1,
+        "corr_d": 0.008373,
+        "corr_h": -0.002939,
+        "corr_v": -0.016087,
+        "entropy": 7.997406,
+        "image": "baboon",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.352478,
+        "chi2": 246.359375,
+        "cipher_channel": 1,
+        "corr_d": 0.00709,
+        "corr_h": -0.006248,
+        "corr_v": 0.007936,
+        "entropy": 7.997281,
+        "image": "baboon",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.396729,
+        "chi2": 267.171875,
+        "cipher_channel": 1,
+        "corr_d": -0.015492,
+        "corr_h": 0.010178,
+        "corr_v": -0.007745,
+        "entropy": 7.997043,
+        "image": "baboon",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.393677,
+        "chi2": 232.445312,
+        "cipher_channel": 1,
+        "corr_d": 0.010964,
+        "corr_h": 0.001746,
+        "corr_v": 0.007787,
+        "entropy": 7.997432,
+        "image": "baboon",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.372314,
+        "chi2": 251.171875,
+        "cipher_channel": 1,
+        "corr_d": -0.000711,
+        "corr_h": -0.009202,
+        "corr_v": -0.037121,
+        "entropy": 7.99724,
+        "image": "baboon",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.405884,
+        "chi2": 250.125,
+        "cipher_channel": 2,
+        "corr_d": -0.026572,
+        "corr_h": 0.009274,
+        "corr_v": -0.009146,
+        "entropy": 7.997234,
+        "image": "peppers",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.38147,
+        "chi2": 255.0,
+        "cipher_channel": 2,
+        "corr_d": -0.019016,
+        "corr_h": 0.022069,
+        "corr_v": -0.018686,
+        "entropy": 7.997192,
+        "image": "peppers",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.369263,
+        "chi2": 233.851562,
+        "cipher_channel": 2,
+        "corr_d": 0.005724,
+        "corr_h": -0.013608,
+        "corr_v": -0.001992,
+        "entropy": 7.997414,
+        "image": "peppers",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.40741,
+        "chi2": 273.695312,
+        "cipher_channel": 2,
+        "corr_d": 0.001649,
+        "corr_h": -0.014067,
+        "corr_v": -0.017367,
+        "entropy": 7.99698,
+        "image": "peppers",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.421143,
+        "chi2": 285.617188,
+        "cipher_channel": 2,
+        "corr_d": -0.009761,
+        "corr_h": -0.013862,
+        "corr_v": -0.0074,
+        "entropy": 7.996849,
+        "image": "peppers",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.370789,
+        "chi2": 252.601562,
+        "cipher_channel": 2,
+        "corr_d": 0.005603,
+        "corr_h": -0.022422,
+        "corr_v": -0.002773,
+        "entropy": 7.997223,
+        "image": "peppers",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.370789,
+        "chi2": 266.820312,
+        "cipher_channel": 2,
+        "corr_d": -0.035662,
+        "corr_h": 0.010464,
+        "corr_v": 0.019842,
+        "entropy": 7.997075,
+        "image": "peppers",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.382996,
+        "chi2": 262.453125,
+        "cipher_channel": 3,
+        "corr_d": -0.021958,
+        "corr_h": 0.017105,
+        "corr_v": 0.010054,
+        "entropy": 7.997114,
+        "image": "airplane",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.379944,
+        "chi2": 278.664062,
+        "cipher_channel": 3,
+        "corr_d": -0.020274,
+        "corr_h": 0.013623,
+        "corr_v": -0.00889,
+        "entropy": 7.996942,
+        "image": "airplane",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.370789,
+        "chi2": 256.195312,
+        "cipher_channel": 3,
+        "corr_d": 0.003249,
+        "corr_h": -0.016962,
+        "corr_v": 0.003859,
+        "entropy": 7.997191,
+        "image": "airplane",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.39978,
+        "chi2": 232.210938,
+        "cipher_channel": 3,
+        "corr_d": 0.014534,
+        "corr_h": 0.00312,
+        "corr_v": 0.003904,
+        "entropy": 7.997438,
+        "image": "airplane",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.415039,
+        "chi2": 252.078125,
+        "cipher_channel": 3,
+        "corr_d": 0.01304,
+        "corr_h": 0.00561,
+        "corr_v": 0.020106,
+        "entropy": 7.997241,
+        "image": "airplane",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.360107,
+        "chi2": 233.578125,
+        "cipher_channel": 3,
+        "corr_d": 0.032672,
+        "corr_h": 0.018922,
+        "corr_v": -0.004468,
+        "entropy": 7.997426,
+        "image": "airplane",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.393677,
+        "chi2": 220.546875,
+        "cipher_channel": 3,
+        "corr_d": -0.009713,
+        "corr_h": 0.012089,
+        "corr_v": 0.002349,
+        "entropy": 7.997578,
+        "image": "airplane",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.360107,
+        "chi2": 287.648438,
+        "cipher_channel": 4,
+        "corr_d": -0.010672,
+        "corr_h": 0.046924,
+        "corr_v": -0.01288,
+        "entropy": 7.996828,
+        "image": "sailboat",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.382996,
+        "chi2": 238.75,
+        "cipher_channel": 4,
+        "corr_d": 0.008677,
+        "corr_h": -0.038587,
+        "corr_v": -0.039482,
+        "entropy": 7.997372,
+        "image": "sailboat",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.366211,
+        "chi2": 248.828125,
+        "cipher_channel": 4,
+        "corr_d": 0.000461,
+        "corr_h": -0.014064,
+        "corr_v": -0.009303,
+        "entropy": 7.997239,
+        "image": "sailboat",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.364685,
+        "chi2": 268.070312,
+        "cipher_channel": 4,
+        "corr_d": 0.003529,
+        "corr_h": 0.026343,
+        "corr_v": 0.021313,
+        "entropy": 7.997038,
+        "image": "sailboat",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.410461,
+        "chi2": 252.289062,
+        "cipher_channel": 4,
+        "corr_d": 0.004837,
+        "corr_h": -0.025693,
+        "corr_v": -0.007978,
+        "entropy": 7.997215,
+        "image": "sailboat",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.379944,
+        "chi2": 242.539062,
+        "cipher_channel": 4,
+        "corr_d": -0.006448,
+        "corr_h": 0.028673,
+        "corr_v": -0.038693,
+        "entropy": 7.99732,
+        "image": "sailboat",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.427246,
+        "chi2": 267.9375,
+        "cipher_channel": 4,
+        "corr_d": 0.009461,
+        "corr_h": 0.023753,
+        "corr_v": 0.017877,
+        "entropy": 7.997065,
+        "image": "sailboat",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.35553,
+        "chi2": 249.914062,
+        "cipher_channel": 5,
+        "corr_d": 0.007777,
+        "corr_h": -0.001234,
+        "corr_v": -0.016883,
+        "entropy": 7.997253,
+        "image": "splash",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.350952,
+        "chi2": 234.148438,
+        "cipher_channel": 5,
+        "corr_d": 0.012052,
+        "corr_h": 0.009831,
+        "corr_v": 0.020642,
+        "entropy": 7.99742,
+        "image": "splash",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.395203,
+        "chi2": 240.085938,
+        "cipher_channel": 5,
+        "corr_d": 0.021409,
+        "corr_h": 0.007194,
+        "corr_v": -0.000845,
+        "entropy": 7.99736,
+        "image": "splash",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.396729,
+        "chi2": 226.398438,
+        "cipher_channel": 5,
+        "corr_d": -0.012947,
+        "corr_h": -0.011061,
+        "corr_v": -0.001143,
+        "entropy": 7.997505,
+        "image": "splash",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.360107,
+        "chi2": 232.453125,
+        "cipher_channel": 5,
+        "corr_d": -0.006426,
+        "corr_h": 0.003766,
+        "corr_v": -0.020483,
+        "entropy": 7.997434,
+        "image": "splash",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.408936,
+        "chi2": 189.125,
+        "cipher_channel": 5,
+        "corr_d": -0.001118,
+        "corr_h": -0.003745,
+        "corr_v": 0.001458,
+        "entropy": 7.997918,
+        "image": "splash",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.405884,
+        "chi2": 237.476562,
+        "cipher_channel": 5,
+        "corr_d": -0.016285,
+        "corr_h": -0.015544,
+        "corr_v": -0.000818,
+        "entropy": 7.997379,
+        "image": "splash",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.427246,
+        "chi2": 281.171875,
+        "cipher_channel": 6,
+        "corr_d": -0.009349,
+        "corr_h": 0.001424,
+        "corr_v": -0.034023,
+        "entropy": 7.996888,
+        "image": "house",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.387573,
+        "chi2": 270.398438,
+        "cipher_channel": 6,
+        "corr_d": 0.003326,
+        "corr_h": 0.006392,
+        "corr_v": -0.006829,
+        "entropy": 7.997022,
+        "image": "house",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.39978,
+        "chi2": 227.898438,
+        "cipher_channel": 6,
+        "corr_d": 0.006513,
+        "corr_h": -0.001089,
+        "corr_v": -0.03785,
+        "entropy": 7.997486,
+        "image": "house",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.444031,
+        "chi2": 246.164062,
+        "cipher_channel": 6,
+        "corr_d": 0.010356,
+        "corr_h": 0.020071,
+        "corr_v": 0.024792,
+        "entropy": 7.997286,
+        "image": "house",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.370789,
+        "chi2": 244.085938,
+        "cipher_channel": 6,
+        "corr_d": -0.011815,
+        "corr_h": 0.007601,
+        "corr_v": 0.006939,
+        "entropy": 7.997306,
+        "image": "house",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.372314,
+        "chi2": 226.210938,
+        "cipher_channel": 6,
+        "corr_d": -0.023998,
+        "corr_h": 0.000609,
+        "corr_v": -0.004371,
+        "entropy": 7.997502,
+        "image": "house",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.364685,
+        "chi2": 243.070312,
+        "cipher_channel": 6,
+        "corr_d": 0.002581,
+        "corr_h": -0.01683,
+        "corr_v": -0.011026,
+        "entropy": 7.997315,
+        "image": "house",
+        "key_channel": 7
+      },
+      {
+        "agreement_pct": 0.370789,
+        "chi2": 254.0,
+        "cipher_channel": 7,
+        "corr_d": 0.011202,
+        "corr_h": -0.010507,
+        "corr_v": -0.010394,
+        "entropy": 7.997197,
+        "image": "couple",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.408936,
+        "chi2": 275.5,
+        "cipher_channel": 7,
+        "corr_d": -0.020766,
+        "corr_h": -0.026288,
+        "corr_v": 0.000185,
+        "entropy": 7.996963,
+        "image": "couple",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.410461,
+        "chi2": 265.625,
+        "cipher_channel": 7,
+        "corr_d": 0.002948,
+        "corr_h": 0.0032,
+        "corr_v": -0.022344,
+        "entropy": 7.997087,
+        "image": "couple",
+        "key_channel": 2
+      },
+      {
+        "agreement_pct": 0.349426,
+        "chi2": 260.679688,
+        "cipher_channel": 7,
+        "corr_d": -0.003379,
+        "corr_h": -0.005762,
+        "corr_v": -0.01112,
+        "entropy": 7.997106,
+        "image": "couple",
+        "key_channel": 3
+      },
+      {
+        "agreement_pct": 0.386047,
+        "chi2": 249.398438,
+        "cipher_channel": 7,
+        "corr_d": -0.033508,
+        "corr_h": 0.007012,
+        "corr_v": 0.006304,
+        "entropy": 7.997247,
+        "image": "couple",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.386047,
+        "chi2": 292.890625,
+        "cipher_channel": 7,
+        "corr_d": 0.021576,
+        "corr_h": -0.007544,
+        "corr_v": -0.022809,
+        "entropy": 7.996744,
+        "image": "couple",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.405884,
+        "chi2": 239.5625,
+        "cipher_channel": 7,
+        "corr_d": -0.012542,
+        "corr_h": 0.003965,
+        "corr_v": -0.015684,
+        "entropy": 7.997361,
+        "image": "couple",
+        "key_channel": 6
+      }
+    ],
+    "summary": {
+      "abs_corr_max": 0.046924,
+      "agreement_pct_max": 0.444031,
+      "agreement_pct_mean": 0.388554,
+      "agreement_pct_min": 0.349426,
+      "agreement_pct_std": 0.021966,
+      "chi2_correct_decrypt_mean": 75081.9375,
+      "chi2_max": 292.890625,
+      "chi2_mean": 249.937779,
+      "chi2_min": 189.125,
+      "diag_agreement_min": 100.0,
+      "entropy_mean": 7.997246,
+      "pairs": 56,
+      "random_expectation_pct": 0.390625
+    }
+  },
+  "p8": {
+    "pairs": [
+      {
+        "agreement_pct": 0.401306,
+        "chi2": 244.523438,
+        "cipher_channel": 0,
+        "corr_d": 0.013194,
+        "corr_h": -0.000381,
+        "corr_v": 0.009523,
+        "entropy": 7.997304,
+        "image": "lena",
+        "key_channel": 4
+      },
+      {
+        "agreement_pct": 0.389099,
+        "chi2": 233.6875,
+        "cipher_channel": 2,
+        "corr_d": -0.025297,
+        "corr_h": -0.010183,
+        "corr_v": -0.003804,
+        "entropy": 7.99744,
+        "image": "peppers",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.416565,
+        "chi2": 272.601562,
+        "cipher_channel": 3,
+        "corr_d": 0.003229,
+        "corr_h": -0.028403,
+        "corr_v": 0.010047,
+        "entropy": 7.996997,
+        "image": "airplane",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.364685,
+        "chi2": 264.648438,
+        "cipher_channel": 3,
+        "corr_d": 0.005546,
+        "corr_h": -0.002995,
+        "corr_v": 0.015424,
+        "entropy": 7.997084,
+        "image": "airplane",
+        "key_channel": 5
+      },
+      {
+        "agreement_pct": 0.361633,
+        "chi2": 273.75,
+        "cipher_channel": 3,
+        "corr_d": -0.023467,
+        "corr_h": -0.032076,
+        "corr_v": -0.02756,
+        "entropy": 7.996981,
+        "image": "airplane",
+        "key_channel": 6
+      },
+      {
+        "agreement_pct": 0.393677,
+        "chi2": 247.875,
+        "cipher_channel": 5,
+        "corr_d": 0.00733,
+        "corr_h": 0.008851,
+        "corr_v": 0.016223,
+        "entropy": 7.997273,
+        "image": "splash",
+        "key_channel": 0
+      },
+      {
+        "agreement_pct": 0.390625,
+        "chi2": 235.101562,
+        "cipher_channel": 5,
+        "corr_d": -0.020862,
+        "corr_h": -0.017725,
+        "corr_v": -0.007188,
+        "entropy": 7.997411,
+        "image": "splash",
+        "key_channel": 1
+      },
+      {
+        "agreement_pct": 0.404358,
+        "chi2": 251.875,
+        "cipher_channel": 6,
+        "corr_d": 0.006746,
+        "corr_h": -0.013958,
+        "corr_v": 0.010764,
+        "entropy": 7.997214,
+        "image": "house",
+        "key_channel": 0
+      }
+    ],
+    "sampled_pairs": [
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "summary": {
+      "abs_corr_max": 0.032076,
+      "agreement_pct_max": 0.416565,
+      "agreement_pct_mean": 0.390244,
+      "agreement_pct_min": 0.361633,
+      "agreement_pct_std": 0.017676,
+      "chi2_max": 273.75,
+      "chi2_mean": 253.007812,
+      "chi2_min": 233.6875,
+      "entropy_mean": 7.997213,
+      "pairs": 8,
+      "random_expectation_pct": 0.390625
+    }
+  },
+  "params": {
+    "channels": 8,
+    "corr_pairs": 5000,
+    "delta_max": 10,
+    "global_seed": 20260914,
+    "images": [
+      "lena",
+      "baboon",
+      "peppers",
+      "airplane",
+      "sailboat",
+      "splash",
+      "house",
+      "couple"
+    ],
+    "itu_base_thz": 193.1,
+    "itu_step_thz": 0.05,
+    "key_hex": "2b7e151628aed2a6abf7158809cf4f3c",
+    "npcr_flips": 3,
+    "p_control": 8,
+    "p_main": 16,
+    "q_control": 251,
+    "q_main": 65521,
+    "r_max": 0.95,
+    "r_min": 0.05
+  },
+  "seeds": {
+    "e2-corr": 12887614905840995489,
+    "e2-p8-pairs": "derive_seed"
+  }
+}

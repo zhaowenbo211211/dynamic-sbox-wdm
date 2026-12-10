@@ -1,0 +1,7 @@
+Copyright (c) 2026, all rights reserved.
+
+Released as an open research package accompanying a dynamic S-Box
+generation and per-wavelength encryption study.
+
+No license is granted by this notice. Redistribution or reuse beyond
+research review requires written permission of the authors.

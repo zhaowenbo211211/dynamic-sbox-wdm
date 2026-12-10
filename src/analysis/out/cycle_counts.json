@@ -1,0 +1,107 @@
+{
+  "cost_contract": {
+    "sh": 1,
+    "add": 1,
+    "xor": 1,
+    "cmp": 1,
+    "mask": 1,
+    "lut": 1,
+    "wide": 2,
+    "mul": 1,
+    "mod": 4,
+    "pool": 1,
+    "loop": 2
+  },
+  "mul_sensitivity": {
+    "V1_hw_mul": 1,
+    "V2_shiftadd_mul16": 16,
+    "V2_shiftadd_mul32": 32
+  },
+  "equivalence": {
+    "E1_stream_20000": {
+      "real": "6377be4d56d83bd8acdaf0a0d8ebc4a2805887c7dfc4be1a0331021b6cbd50ac",
+      "mirror": "6377be4d56d83bd8acdaf0a0d8ebc4a2805887c7dfc4be1a0331021b6cbd50ac",
+      "match": true
+    },
+    "E2_sbox_50": {
+      "real": "c6ac4e2435b006dd4152c559643a5d6564b08c3f3e217f41e0bb7cf5bbe908fd",
+      "mirror": "c6ac4e2435b006dd4152c559643a5d6564b08c3f3e217f41e0bb7cf5bbe908fd",
+      "match": true,
+      "note": "mirror_generate_sbox vs generate_sbox (full resampling loop)"
+    },
+    "E3_roundtrip_64x64": {
+      "ok": true
+    }
+  },
+  "T1_map_iteration": {
+    "count": 80,
+    "raw_only": 37,
+    "band": [
+      60,
+      70
+    ],
+    "verdict": "deviation"
+  },
+  "T2_prng8": {
+    "count": 24,
+    "band": [
+      10,
+      30
+    ],
+    "verdict": "recompute-consistent"
+  },
+  "T3_per_byte": {
+    "count": 12,
+    "band": [
+      8,
+      14
+    ],
+    "assembly": 196,
+    "assembly_band": [
+      138,
+      184
+    ],
+    "verdict": "deviation"
+  },
+  "T4_fisher_yates_65536": {
+    "count": 14090025,
+    "reference_band": [
+      17700000.0,
+      23600000.0
+    ],
+    "naive_ref": [
+      2000000.0,
+      3000000.0
+    ],
+    "verdict": "between-references"
+  },
+  "T5_per_attempt": {
+    "count": 3377.41,
+    "band": [
+      5436,
+      10338
+    ],
+    "gap_pass_rate": 0.01,
+    "delta_share": 0.006043092191945857,
+    "verdict": "move-to-appendix-advised"
+  },
+  "T6_assembly": {
+    "regen_cycles_per_byte": 1868.39376640625,
+    "band": [
+      3007,
+      5719
+    ],
+    "perm_rebuild_cycles_per_image": 14090025,
+    "verdict_regen": "deviation"
+  },
+  "sample_config": {
+    "construction_n": 200,
+    "image_shape": [
+      64,
+      64
+    ],
+    "stream_steps": 20000,
+    "fixed_key": "0x123456789abcdeffedcba9876543210",
+    "tries_mean": 141.62
+  }
+}
