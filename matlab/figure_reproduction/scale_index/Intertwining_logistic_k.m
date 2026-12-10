@@ -1,0 +1,23 @@
+function [out_u,out_v,out_w]  = Intertwining_logistic_k(miu,u,v,w,k1)
+%Intertwining logistic map
+
+
+k2 = k1;
+k3 = k1;
+
+out_u = miu*k1*v*(1-u)+w;
+out_u = mod(out_u,1);
+
+out_v = miu*k2*v+w*(1+out_u^2);
+out_v = mod(out_v,1);
+
+out_w = miu*(out_u+out_v+k3)*sin(w);
+out_w = mod(out_w,1);
+
+
+
+
+
+
+
+end

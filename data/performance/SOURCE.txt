@@ -1,0 +1,5 @@
+comparison_table.csv records the literature comparison values (transcribed
+from the cited works) together with the proposed-S-Box row. Literature rows
+are external reference values and are not produced by a script in this
+package. Pool-level S-Box metrics are computed by matlab/+chaos/+sbox/evaluateSbox.m
+(see tests/test_matlab_generators.m).

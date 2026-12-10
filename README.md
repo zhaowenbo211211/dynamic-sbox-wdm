@@ -46,6 +46,33 @@ MATLAB R2024a (see matlab/README.md).
 | Fixed-point datapath | `tests/verify_fixedpoint.py` | static + runtime assertions |
 | NIST SP 800-22 bit-stream inputs | `matlab/run_nist_input.m` | data files not distributed |
 
+
+## Datasets and how to regenerate them
+
+All archived datasets below are experimental outputs.
+files are shipped; NIST SP 800-22 evaluation data are not distributed).
+
+| Dataset path | Generating program | How to regenerate |
+|---|---|---|
+| `data/sboxes/sboxes_25351_16bit.{npy,mat}` | `matlab/run_sbox_full_enumeration_par.m` (or `.m`) | run in MATLAB; writes a new RunStore directory under `matlab_experiments/results/` |
+| `data/sboxes/sample_sbox_16bit.csv` | `matlab/compute_fullpool_metrics.m` / pool index | extract row 4188 (1-based) of `sboxes_25351_16bit.mat` |
+| `data/ensemble/fullpool_25351_metrics.csv` | `matlab/compute_fullpool_metrics.m` | run with no args (25,351 rows); `compute_fullpool_metrics(50)` for quick mode |
+| `data/ensemble/per_sbox_coordinate_nl.csv`, `per_sbox_sac_mean.csv` | `matlab/run_sbox_batch.m` + `+chaos/+sbox/evaluateSbox.m` | batch of 1,000 S-Boxes (keep=1000) |
+| `data/dynamics/le_qr_spectrum.{csv,mat}` | `matlab/figure_reproduction/reproduce_le_qr.m` | QR/Benettin spectrum over `r in (0,1)` |
+| `data/dynamics/lyp_wolf2_wolf_spectrum.csv` | `matlab/figure_reproduction/wolf_le/lyapunov_wolf.m` + `extract_fig_data.m` | Wolf largest-LE per channel; archived `.fig` data extracted via `extract_fig_data` |
+| `data/scale_index/*.csv` | `matlab/figure_reproduction/rerun_scale_index.m` (+ `scale_index/haar_scaleindex.m`) | Haar scale index over p=4:2:64 |
+| `data/sad/{anti_diff_sad.txt,sad_values.csv}` | `matlab/figure_reproduction/rerun_sad.m` (+ `difference_distribution/sad/`) | SAD under +/-2^-8 and +/-2^-16 perturbations |
+| `data/distributions/at_diff_16bit_255d.csv` | `matlab/figure_reproduction/rerun_at_diff.m` | 16-bit difference distributions over 9 r values |
+| `data/distributions/probability_density_xn_plcm_4panels.csv` | `matlab/figure_reproduction/eps_extract_plcm.py` | 4-panel PLCM density from the archived EPS |
+| `data/distributions/*fe_*.csv` | `matlab/figure_reproduction/rerun_fuzzy_entropy.m` (+ `fuzzy_entropy/Fuzz_En.m`) | FuzzyEn over p=4:2:64 for four digital maps |
+| `data/distributions/{kl_divergence.csv,density_kl.mat}` | `matlab/figure_reproduction/statistical_validation.m` | x-marginal density matrix + KL divergence vs uniform |
+| `data/wdm/*.csv`, `data/wdm/*.json` | `src/wdm/e1_reversibility.py`, `e2_isolation.py`, `e3_metrics.py`, `e4_sbox_pool.py` | run the four scripts in order (`python3 src/wdm/e*.py`) |
+| `data/enumeration/*` | `matlab/run_sbox_full_enumeration_par.m` (W=1,2,4,6,8) | single-session sweep; summary written to `data/enumeration/` |
+| `data/performance/comparison_table.csv` | literature values transcribed from cited works | Proposed row uses `+chaos/+sbox/evaluateSbox.m` |
+
+Smoke test for all MATLAB generators (runs in <1 min):
+`matlab -batch "addpath('tests'); test_matlab_generators"`.
+
 ## Quick and full modes
 
 - **Quick** (minutes, no MATLAB): `python3 tests/quick_reproduction.py`
