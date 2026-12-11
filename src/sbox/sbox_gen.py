@@ -13,8 +13,9 @@ Pipeline (four steps of the document):
    the pool, since ``S_length`` decrements -- this reading is the only one
    consistent with a bijective 8x8 S-Box).
 
-3. Column exchanges: arrange the 256 entries as a 16x16 matrix and, twice,
-   select two columns via the PRNG and exchange them.
+3. Subblock exchanges: arrange the 256 entries as a 16x16 matrix and, twice,
+   select two row indices and two column indices in {0..7} via the PRNG and
+   exchange them within the top-left 8x8 subblock.
 
 4. Filter (self-contained): check
    bijectivity and, by default (FILTER_MODE = "conjunctive"), the conjunctive
@@ -85,14 +86,22 @@ def initial_sbox(seq: list[int], next_byte) -> list[int]:
 
 
 def column_exchanges(sbox: list[int], next_byte, times: int = 2) -> list[int]:
-    """Step 3: 16x16 arrangement + ``times`` PRNG-driven column exchanges."""
+    """Step 3: 16x16 row-major arrangement + ``times`` exchange rounds inside
+    the top-left 8x8 subblock (identical semantics to swapColumnRow.m).
+    Each round consumes 4 PRNG bytes: row pair (columns 0..7) then column
+    pair (rows 0..7); coincident indices are a no-op (no redraw)."""
     m = np.array(sbox, dtype=np.uint8).reshape(16, 16).copy()
     for _ in range(times):
-        c1 = next_byte() % 16
-        c2 = next_byte() % 16
-        while c2 == c1:
-            c2 = next_byte() % 16
-        m[:, [c1, c2]] = m[:, [c2, c1]]
+        r1 = next_byte() % 8
+        r2 = next_byte() % 8
+        tmp = m[r1, 0:8].copy()
+        m[r1, 0:8] = m[r2, 0:8]
+        m[r2, 0:8] = tmp
+        c1 = next_byte() % 8
+        c2 = next_byte() % 8
+        tmp = m[0:8, c1].copy()
+        m[0:8, c1] = m[0:8, c2]
+        m[0:8, c2] = tmp
     return m.reshape(-1).tolist()
 
 

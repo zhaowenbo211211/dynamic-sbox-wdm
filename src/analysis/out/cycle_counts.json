@@ -24,8 +24,8 @@
       "match": true
     },
     "E2_sbox_50": {
-      "real": "c6ac4e2435b006dd4152c559643a5d6564b08c3f3e217f41e0bb7cf5bbe908fd",
-      "mirror": "c6ac4e2435b006dd4152c559643a5d6564b08c3f3e217f41e0bb7cf5bbe908fd",
+      "real": "b743027b5f2864b2eb10b07053bf56b5247417201ab2ac174575ffe037dfcc0b",
+      "mirror": "b743027b5f2864b2eb10b07053bf56b5247417201ab2ac174575ffe037dfcc0b",
       "match": true,
       "note": "mirror_generate_sbox vs generate_sbox (full resampling loop)"
     },
@@ -76,17 +76,17 @@
     "verdict": "between-references"
   },
   "T5_per_attempt": {
-    "count": 3377.41,
+    "count": 3408.025,
     "band": [
       5436,
       10338
     ],
-    "gap_pass_rate": 0.01,
-    "delta_share": 0.006043092191945857,
+    "gap_pass_rate": 0.025,
+    "delta_share": 0.014972014583226381,
     "verdict": "move-to-appendix-advised"
   },
   "T6_assembly": {
-    "regen_cycles_per_byte": 1868.39376640625,
+    "regen_cycles_per_byte": 1883.7152619824221,
     "band": [
       3007,
       5719
@@ -102,6 +102,6 @@
     ],
     "stream_steps": 20000,
     "fixed_key": "0x123456789abcdeffedcba9876543210",
-    "tries_mean": 141.62
+    "tries_mean": 141.4987
   }
 }

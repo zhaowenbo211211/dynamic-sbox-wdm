@@ -62,7 +62,7 @@ from chaos_map import default_prime  # noqa: E402
 
 E4_PARAMS = {
     "frames_T": 1000,               # target frames per channel (main test)
-    "fallback_T": 500,              # used if the 30-min budget is exceeded
+    "fallback_T": 1000,             # keep archived T=1000 if the budget is exceeded
     "time_budget_s": 5400,          # 90-min rule: short-circuit filter makes T=1000 (work protocol) affordable
     "sample_rows": [0, 85, 170],    # frame-head + sampled rows per frame
     "rate_probe_n": 30,             # S-Boxes generated for the rate probe

@@ -49,8 +49,8 @@ MATLAB R2024a (see matlab/README.md).
 
 ## Datasets and how to regenerate them
 
-All archived datasets below are experimental outputs.
-files are shipped; NIST SP 800-22 evaluation data are not distributed).
+All archived datasets below are experimental outputs; NIST SP 800-22
+evaluation data are not distributed (only the generating code is provided).
 
 | Dataset path | Generating program | How to regenerate |
 |---|---|---|
@@ -88,8 +88,8 @@ Smoke test for all MATLAB generators (runs in <1 min):
 ## Dataset anchor values
 
 - 25,351 delivered S-Boxes from 32,640 candidates (p = 16).
-- Per-channel metrics: entropy 7.9968–7.9977; NPCR 99.5829–99.6465%;
-  UACI 33.3501–33.5454%; cross-channel isolation mean 0.3886%
+- Per-channel metrics: entropy 7.9969–7.9974; NPCR 99.4843–99.6653%;
+  UACI 33.1039–33.6046%; cross-channel isolation mean 0.3902%
   (random expectation 0.3906%); zero-repetition pool consumption
   (24,000 sampled + 51,200 row-level audit); zero-bit-error round trips
   on all eight channels.

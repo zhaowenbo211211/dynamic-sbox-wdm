@@ -369,7 +369,7 @@ def main():
     t3_total = 2 * t1 + t2 + t3
     t4 = count_fisher_yates()
     t5 = count_sbox_sample()
-    tries = 141.62
+    tries = 141.4987  # mean attempts over 75,200 delivered S-Boxes (e4_checkpoint.json)
     t6_regen = t5["per_attempt"] * tries * 256 / 65536
     delta_share = (t5["per_attempt"] - t5["const_plus_gap"]) / t5["per_attempt"]
 
